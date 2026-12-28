@@ -230,6 +230,12 @@ footer .logo span.green {
   border:2px solid var(--black);
   overflow:hidden;
   background:#222;
+  user-select:none;
+  cursor:grab;
+}
+
+.feature:active {
+  cursor:grabbing;
 }
 
 .feature img {
@@ -239,6 +245,7 @@ footer .logo span.green {
   inset:0;
   object-fit:cover;
   opacity:.75;
+  pointer-events:none;
 }
 
 .feature-content {
@@ -258,19 +265,30 @@ footer .logo span.green {
 
 /* ANIMASI GESER TEKS HERO */
 .hero-slider-wrapper {
-  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.45s ease;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
   transform: translateX(0);
   opacity: 1;
 }
 
 .hero-slider-wrapper.slide-out-left {
-  transform: translateX(-60px);
+  transform: translateX(-50px);
+  opacity: 0;
+}
+
+.hero-slider-wrapper.slide-out-right {
+  transform: translateX(50px);
   opacity: 0;
 }
 
 .hero-slider-wrapper.slide-in-right {
   transition: none;
-  transform: translateX(60px);
+  transform: translateX(50px);
+  opacity: 0;
+}
+
+.hero-slider-wrapper.slide-in-left {
+  transition: none;
+  transform: translateX(-50px);
   opacity: 0;
 }
 
@@ -291,11 +309,19 @@ footer .logo span.green {
   line-height:1.55;
 }
 
-/* INDIKATOR TITIK SLIDER (5 SLIDE) */
+/* KONTROL MANUAL SLIDER (PANAH + TITIK) */
+.slider-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:16px;
+}
+
 .slider-dots {
   display:flex;
   gap:8px;
-  margin-top:16px;
+  align-items:center;
 }
 
 .dot {
@@ -309,6 +335,29 @@ footer .logo span.green {
 .dot.active {
   background:var(--accent);
   width:38px;
+}
+
+.slider-arrows {
+  display:flex;
+  gap:8px;
+}
+
+.slide-arrow {
+  width:34px;
+  height:34px;
+  background:var(--accent);
+  color:var(--black);
+  border:1.5px solid var(--black);
+  font-weight:800;
+  font-size:18px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.slide-arrow:hover {
+  background:var(--white);
 }
 
 .side-features {
@@ -697,25 +746,32 @@ footer a.email-link:hover {
 
     <div class="hero-grid">
 
-      <article class="feature">
+      <article class="feature" id="heroCard">
         <!-- UBAH GAMBAR LATAR BERITA UTAMA (HERO) DI BAWAH INI -->
         <a id="heroImgLink" href="baca.html?id=2">
           <img id="heroImg" src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1000" alt="Berita utama">
         </a>
         <div class="feature-content">
-          <!-- TULISAN SLIDER UTAMA DIISI OTOMATIS DARI DATA heroSlides DI BAWAH -->
+          <!-- TULISAN SLIDER UTAMA DIISI OTOMATIS DARI DATA heroSlides DI BAWAH (BISA DIGESER / DIKLIK MANUAL) -->
           <div class="hero-slider-wrapper" id="heroSlider">
             <a id="heroTagLink" href="baca.html?id=2"><span class="tag" id="heroTag">Teknologi</span></a>
             <h1 id="heroTitle"><a id="heroTitleLink" href="baca.html?id=2">Era Digital Mengubah Cara Manusia Mendapatkan Informasi</a></h1>
             <p id="heroDesc">Perkembangan teknologi membawa perubahan besar dalam kehidupan masyarakat.</p>
           </div>
 
-          <div class="slider-dots" id="sliderDots">
-            <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
-            <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
-            <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
-            <button class="dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
-            <button class="dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+          <div class="slider-controls">
+            <div class="slider-dots" id="sliderDots">
+              <button class="dot active" onclick="goToSlide(0, 'next')" aria-label="Slide 1"></button>
+              <button class="dot" onclick="goToSlide(1, 'next')" aria-label="Slide 2"></button>
+              <button class="dot" onclick="goToSlide(2, 'next')" aria-label="Slide 3"></button>
+              <button class="dot" onclick="goToSlide(3, 'next')" aria-label="Slide 4"></button>
+              <button class="dot" onclick="goToSlide(4, 'next')" aria-label="Slide 5"></button>
+            </div>
+
+            <div class="slider-arrows">
+              <button class="slide-arrow" type="button" onclick="prevSlide()" aria-label="Judul sebelumnya">‹</button>
+              <button class="slide-arrow" type="button" onclick="nextSlideManual()" aria-label="Judul berikutnya">›</button>
+            </div>
           </div>
         </div>
       </article>
@@ -879,12 +935,15 @@ const heroSlides = [
 
 let currentSlide = 0;
 let slideInterval;
+let isAnimatingSlide = false;
 
-function updateHeroSlide(index) {
+function updateHeroSlide(index, direction = "next") {
   const slider = document.getElementById("heroSlider");
   const dots = document.querySelectorAll(".dot");
 
-  slider.classList.add("slide-out-left");
+  isAnimatingSlide = true;
+  slider.classList.remove("slide-out-left", "slide-out-right", "slide-in-left", "slide-in-right");
+  slider.classList.add(direction === "prev" ? "slide-out-right" : "slide-out-left");
 
   setTimeout(() => {
     const slide = heroSlides[index];
@@ -898,34 +957,87 @@ function updateHeroSlide(index) {
       document.getElementById("heroImg").src = slide.image;
     }
 
-    slider.classList.remove("slide-out-left");
-    slider.classList.add("slide-in-right");
+    slider.classList.remove("slide-out-left", "slide-out-right");
+    slider.classList.add(direction === "prev" ? "slide-in-left" : "slide-in-right");
 
     dots.forEach((dot, i) => {
       dot.classList.toggle("active", i === index);
     });
 
     void slider.offsetWidth;
-    slider.classList.remove("slide-in-right");
-  }, 420);
+    slider.classList.remove("slide-in-left", "slide-in-right");
+    isAnimatingSlide = false;
+  }, 320);
 }
 
 function nextSlide() {
+  if (isAnimatingSlide) return;
   currentSlide = (currentSlide + 1) % heroSlides.length;
-  updateHeroSlide(currentSlide);
+  updateHeroSlide(currentSlide, "next");
 }
 
-function goToSlide(index) {
-  if (index === currentSlide) return;
+function nextSlideManual() {
+  nextSlide();
+  resetSlideTimer();
+}
+
+function prevSlide() {
+  if (isAnimatingSlide) return;
+  currentSlide = (currentSlide - 1 + heroSlides.length) % heroSlides.length;
+  updateHeroSlide(currentSlide, "prev");
+  resetSlideTimer();
+}
+
+function goToSlide(index, direction = "next") {
+  if (index === currentSlide || isAnimatingSlide) return;
+  const dir = index < currentSlide ? "prev" : direction;
   currentSlide = index;
-  updateHeroSlide(currentSlide);
+  updateHeroSlide(currentSlide, dir);
   resetSlideTimer();
 }
 
 function resetSlideTimer() {
   clearInterval(slideInterval);
-  slideInterval = setInterval(nextSlide, 4000);
+  slideInterval = setInterval(nextSlide, 4500);
 }
+
+// GESER MANUAL DENGAN SENTUHAN (HP/TABLET) & DRAG MOUSE (PC/LAPTOP)
+const heroCard = document.getElementById("heroCard");
+let pointerStartX = 0;
+let pointerDown = false;
+let draggedRecently = false;
+
+heroCard.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button")) return;
+  pointerStartX = e.clientX;
+  pointerDown = true;
+});
+
+heroCard.addEventListener("pointerup", (e) => {
+  if (!pointerDown) return;
+  pointerDown = false;
+  const diffX = e.clientX - pointerStartX;
+
+  if (Math.abs(diffX) > 45) {
+    draggedRecently = true;
+    setTimeout(() => { draggedRecently = false; }, 120);
+    if (diffX < 0) {
+      nextSlideManual();
+    } else {
+      prevSlide();
+    }
+  }
+});
+
+heroCard.addEventListener("pointercancel", () => {
+  pointerDown = false;
+});
+
+heroCard.addEventListener("click", (e) => {
+  if (draggedRecently && e.target.closest("a")) {
+    e.preventDefault();
+  }
+}, true);
 
 resetSlideTimer();
 
