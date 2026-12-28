@@ -112,18 +112,12 @@
     footer .logo span.green { color: var(--accent); }
 
     .menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
+      background: none;
+      border: 0;
       color: var(--black);
-      border: 1.5px solid var(--black);
-      font: inherit;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 8px 12px;
-      border-radius: 0;
-      white-space: nowrap;
+      font-size: 26px;
+      line-height: 1;
+      padding: 4px;
     }
 
     .menu {
@@ -327,7 +321,7 @@
         <span>BRI<span class="green">TA.</span><span class="white">KISARAN</span></span>
       </a>
       <!-- UBAH TULISAN TOMBOL MENU DI SINI -->
-      <button class="menu-btn" id="menuBtn" type="button">☰</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
       <!-- UBAH TULISAN LINK MENU DI BAWAH INI -->
       <div class="menu" id="menu">
         <a href="index.html">Beranda</a>
