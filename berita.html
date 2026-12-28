@@ -2,9 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Arsip Berita Lengkap - BRITA KISARAN">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='42' height='42' rx='6' fill='%23171717' stroke='%23171717' stroke-width='3'/%3E%3Cpath d='M11 36 C16 27, 20 22, 24 14 C28 22, 32 27, 37 36' fill='none' stroke='%23d8ff3e' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M16 36 C19 30, 22 26, 24 21 C26 26, 29 30, 32 36' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- UBAH TULISAN JUDUL TAB BROWSER DI BAWAH INI -->
 <title>Berita — BRITA KISARAN</title>
 
 <style>
@@ -26,10 +27,23 @@
   box-sizing:border-box;
 }
 
+html {
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
+
 body {
   background:var(--bg);
   color:var(--black);
   font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+
+main {
+  flex:1;
 }
 
 button, input {
@@ -38,6 +52,7 @@ button, input {
 
 button {
   cursor:pointer;
+  touch-action:manipulation;
 }
 
 a {
@@ -45,10 +60,17 @@ a {
   text-decoration:none;
 }
 
+img {
+  display:block;
+  max-width:100%;
+}
+
 .container {
+  width:100%;
   max-width:1150px;
   margin:auto;
-  padding:0 22px;
+  padding-left:clamp(14px, 3vw, 22px);
+  padding-right:clamp(14px, 3vw, 22px);
 }
 
 /* NAVBAR */
@@ -57,14 +79,16 @@ header {
   background:var(--bg);
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
+  padding-top:env(safe-area-inset-top);
 }
 
 .nav {
-  height:75px;
+  min-height:72px;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:14px;
 }
 
 .logo {
@@ -72,15 +96,16 @@ header {
   align-items:center;
   gap:9px;
   font-family:'Space Grotesk',sans-serif;
-  font-size:32px;
+  font-size:clamp(22px, 3vw, 32px);
   font-weight:800;
-  letter-spacing:-2px;
+  letter-spacing:-1.5px;
   color:var(--black);
+  white-space:nowrap;
 }
 
 .logo-mark {
-  width:36px;
-  height:36px;
+  width:clamp(28px, 3.2vw, 36px);
+  height:clamp(28px, 3.2vw, 36px);
   flex-shrink:0;
 }
 
@@ -88,7 +113,7 @@ header {
 
 .logo span.white {
   color:#ffffff;
-  -webkit-text-stroke:1.5px var(--black);
+  -webkit-text-stroke:1.4px var(--black);
   text-shadow:2px 2px 0px var(--black);
 }
 
@@ -99,13 +124,14 @@ footer .logo span.green { color:var(--accent); }
 .nav-links {
   display:flex;
   align-items:center;
-  gap:22px;
+  gap:20px;
 }
 
 .nav-links a {
   color:var(--black);
   font-size:14px;
   font-weight:700;
+  white-space:nowrap;
 }
 
 .nav-links a:hover,
@@ -120,10 +146,11 @@ footer .logo span.green { color:var(--accent); }
 }
 
 .search input {
-  width:170px;
+  width:180px;
   border:1.5px solid var(--black);
-  padding:6px 10px;
-  font-size:13px;
+  padding:8px 11px;
+  font-size:16px; /* Cegah auto-zoom di iPhone Safari */
+  border-radius:0;
   outline:none;
   background:white;
 }
@@ -131,23 +158,27 @@ footer .logo span.green { color:var(--accent); }
 .search button {
   background:var(--accent);
   border:1.5px solid var(--black);
-  padding:6px 12px;
+  padding:8px 14px;
   font-size:13px;
   font-weight:800;
+  border-radius:0;
+  white-space:nowrap;
 }
 
 .menu-btn {
   display:none;
   background:none;
   border:0;
-  font-size:25px;
+  font-size:26px;
+  line-height:1;
+  padding:4px;
 }
 
 /* PAGE HEADER */
 .page-hero {
-  padding:36px 0 22px;
+  padding:clamp(24px, 4vw, 38px) 0 clamp(18px, 3vw, 24px);
   border-bottom:2px solid var(--black);
-  margin-bottom:20px;
+  margin-bottom:22px;
 }
 
 .tag {
@@ -163,44 +194,18 @@ footer .logo span.green { color:var(--accent); }
 
 .page-hero h1 {
   font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(32px, 5vw, 52px);
-  line-height:1.05;
-  letter-spacing:-1.5px;
-  margin:12px 0 8px;
+  font-size:clamp(30px, 5vw, 52px);
+  line-height:1.06;
+  letter-spacing:-1.2px;
+  margin-top:16px;
+  margin-bottom:10px;
 }
 
 .page-hero p {
-  font-size:15px;
+  font-size:clamp(14px, 1.5vw, 15.5px);
   color:#555;
-  max-width:640px;
-  line-height:1.6;
-}
-
-/* AD SPACE */
-.ad-space {
-  border:1.5px dashed #999;
-  min-height:96px;
-  margin:22px 0;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#777;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1px;
-  background:#efefe9;
-}
-
-.ad-side {
-  min-height:240px;
-  margin:0;
-  flex-direction:column;
-  gap:6px;
-  background:var(--white);
-  border-style:dashed;
-  border-color:var(--black);
+  max-width:660px;
+  line-height:1.65;
 }
 
 /* TOOLBAR FILTER */
@@ -209,22 +214,23 @@ footer .logo span.green { color:var(--accent); }
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
-  gap:14px;
+  gap:12px;
   margin-bottom:22px;
 }
 
 .categories {
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
+  gap:8px;
 }
 
 .cat-btn {
   border:1.5px solid var(--black);
   background:white;
-  padding:9px 15px;
+  padding:8px 14px;
   font-size:12px;
   font-weight:700;
+  border-radius:0;
 }
 
 .cat-btn.active,
@@ -238,17 +244,17 @@ footer .logo span.green { color:var(--accent); }
   color:#555;
 }
 
-/* MAIN LAYOUT + SIDEBAR IKLAN */
+/* MAIN LAYOUT + SIDEBAR */
 .news-layout {
   display:grid;
-  grid-template-columns:1fr 290px;
-  gap:30px;
+  grid-template-columns:minmax(0, 1fr) 300px;
+  gap:28px;
   align-items:start;
 }
 
 .news-grid {
   display:grid;
-  grid-template-columns:repeat(2, 1fr);
+  grid-template-columns:repeat(2, minmax(0, 1fr));
   gap:20px;
 }
 
@@ -256,19 +262,20 @@ footer .logo span.green { color:var(--accent); }
   background:white;
   border:1.5px solid var(--black);
   overflow:hidden;
-  transition:.2s;
+  transition:transform .2s ease, box-shadow .2s ease;
   display:flex;
   flex-direction:column;
+  min-width:0;
 }
 
 .news-card:hover {
-  transform:translateY(-4px);
-  box-shadow:5px 5px 0 var(--black);
+  transform:translateY(-3px);
+  box-shadow:4px 4px 0 var(--black);
 }
 
 .news-card img {
   width:100%;
-  height:185px;
+  aspect-ratio:16 / 10;
   object-fit:cover;
   border-bottom:1.5px solid var(--black);
 }
@@ -314,25 +321,26 @@ footer .logo span.green { color:var(--accent); }
 
 .news-info h3 {
   font-family:'Space Grotesk',sans-serif;
-  font-size:18px;
+  font-size:clamp(16.5px, 1.6vw, 18.5px);
   line-height:1.3;
   margin:8px 0;
 }
 
 .news-info p {
-  font-size:13px;
+  font-size:13.5px;
   color:var(--gray);
   line-height:1.6;
   margin-bottom:14px;
 }
 
 .meta {
-  font-size:11px;
-  color:#888;
+  font-size:11.5px;
+  color:#777;
   margin-top:auto;
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:8px;
   padding-top:10px;
   border-top:1px solid var(--line);
 }
@@ -340,6 +348,7 @@ footer .logo span.green { color:var(--accent); }
 .read-more {
   color:var(--black);
   font-weight:800;
+  white-space:nowrap;
 }
 
 .sidebar {
@@ -347,7 +356,7 @@ footer .logo span.green { color:var(--accent); }
   flex-direction:column;
   gap:18px;
   position:sticky;
-  top:95px;
+  top:90px;
 }
 
 .side-box {
@@ -371,9 +380,9 @@ footer .logo span.green { color:var(--accent); }
 
 .side-list a {
   display:block;
-  font-size:13px;
+  font-size:13.5px;
   font-weight:700;
-  line-height:1.4;
+  line-height:1.45;
   padding-bottom:10px;
   border-bottom:1px solid var(--line);
 }
@@ -389,10 +398,10 @@ footer .logo span.green { color:var(--accent); }
 
 /* FOOTER */
 footer {
-  margin-top:65px;
+  margin-top:56px;
   background:var(--black);
   color:white;
-  padding:35px 0;
+  padding:32px 0 calc(32px + env(safe-area-inset-bottom));
 }
 
 .footer-inner {
@@ -404,18 +413,22 @@ footer {
 
 footer p {
   color:#aaa;
-  font-size:12px;
+  font-size:12.5px;
   margin-top:8px;
 }
 
 footer a {
   color:white;
   text-decoration:none;
-  font-size:13px;
+  font-size:13.5px;
 }
 
-/* RESPONSIVE */
-@media(max-width:920px) {
+footer a.email-link:hover {
+  color:var(--accent);
+}
+
+/* TABLET & HP */
+@media(max-width:960px) {
   .news-layout {
     grid-template-columns:1fr;
   }
@@ -423,7 +436,7 @@ footer a {
   .sidebar {
     position:static;
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -431,15 +444,16 @@ footer a {
   .nav-links {
     display:none;
     position:absolute;
-    top:75px;
+    top:100%;
     left:0;
     width:100%;
     background:var(--bg);
-    padding:20px;
+    padding:18px clamp(14px, 3vw, 22px) 22px;
     flex-direction:column;
-    align-items:flex-start;
-    gap:16px;
-    border-bottom:2px solid black;
+    align-items:stretch;
+    gap:14px;
+    border-bottom:2px solid var(--black);
+    box-shadow:0 6px 14px rgba(0,0,0,0.08);
   }
 
   .nav-links.show {
@@ -447,7 +461,9 @@ footer a {
   }
 
   .menu-btn {
-    display:block;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
   }
 
   .search {
@@ -457,17 +473,15 @@ footer a {
   .search input {
     flex:1;
     width:100%;
-    padding:9px 12px;
+    padding:10px 12px;
   }
 
   .search button {
-    padding:9px 16px;
+    padding:10px 16px;
   }
 }
 
-@media(max-width:600px) {
-  .logo { font-size:26px; gap:7px; }
-  .logo-mark { width:30px; height:30px; }
+@media(max-width:640px) {
   .news-grid { grid-template-columns:1fr; }
   .sidebar { grid-template-columns:1fr; }
   .footer-inner { flex-direction:column; align-items:flex-start; }
@@ -479,15 +493,17 @@ footer a {
 
 <header>
   <div class="container nav">
+    <!-- UBAH TULISAN LOGO HEADER DI SINI (dan ubah SVG jika ingin ubah gambar ikon logo) -->
     <a class="logo" href="index.html">
       <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
         <rect x="3" y="3" width="42" height="42" rx="6" fill="#d8ff3e" stroke="#171717" stroke-width="3"/>
         <path d="M12 36 C17 26, 20 21, 24 13 C28 21, 31 26, 36 36" fill="none" stroke="#171717" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M17 36 C20 29, 22 25, 24 20 C26 25, 28 29, 31 36" fill="none" stroke="#779900" stroke-width="3" stroke-linecap="round"/>
       </svg>
-      <span>BRI<span class="green">TA.</span><span class="white">KISAR</span><span class="green">AN</span></span>
+      <span>BRI<span class="green">TA.</span><span class="white">KISARAN</span></span>
     </a>
 
+    <!-- UBAH TULISAN MENU NAVIGASI DI BAWAH INI -->
     <nav class="nav-links" id="navLinks">
       <a href="index.html">Beranda</a>
       <a href="berita.html" class="active">Berita</a>
@@ -495,29 +511,27 @@ footer a {
       <a href="tentang.html">Tentang</a>
 
       <div class="search">
+        <!-- UBAH TULISAN PLACEHOLDER KOTAK PENCARIAN & TOMBOL CARI -->
         <input id="searchInput" type="text" placeholder="Cari berita...">
         <button onclick="searchNews()">Cari</button>
       </div>
     </nav>
 
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
   </div>
 </header>
 
 <main class="container">
 
+  <!-- UBAH TULISAN BAGIAN HEADER HALAMAN (BADGE, JUDUL BESAR, DAN DESKRIPSI) -->
   <section class="page-hero">
     <span class="tag">Semua Kanal</span>
     <h1>Arsip Berita Lengkap.</h1>
     <p>Kumpulan berita pilihan seputar Kisaran, teknologi, bisnis, olahraga, dan hiburan. Klik berita mana pun untuk membuka halaman baca penuh.</p>
   </section>
 
-  <!-- TEMPAT IKLAN ATAS -->
-  <div class="ad-space">
-    ADVERTISEMENT SPACE — TOP BANNER (728 × 90)
-  </div>
-
   <div class="toolbar">
+    <!-- UBAH TULISAN TOMBOL KATEGORI / FILTER DI BAWAH INI -->
     <div class="categories">
       <button class="cat-btn active" onclick="filterNews('Semua', this)">Semua</button>
       <button class="cat-btn" onclick="filterNews('Terbaru', this)">Terbaru</button>
@@ -533,35 +547,18 @@ footer a {
 
   <div class="news-layout">
     <div>
-      <!-- BAGIAN 1 BERITA -->
-      <div class="news-grid" id="newsGridTop"></div>
-
-      <!-- TEMPAT IKLAN TENGAH -->
-      <div class="ad-space">
-        ADVERTISEMENT SPACE — MID ARTICLE BANNER
-      </div>
-
-      <!-- BAGIAN 2 BERITA -->
-      <div class="news-grid" id="newsGridBottom"></div>
-
-      <!-- TEMPAT IKLAN BAWAH -->
-      <div class="ad-space">
-        ADVERTISEMENT SPACE — BOTTOM BANNER
-      </div>
+      <!-- DAFTAR KARTU BERITA DIISI OTOMATIS DARI DATA allNews DI BAWAH -->
+      <div class="news-grid" id="newsGrid"></div>
     </div>
 
     <aside class="sidebar">
-      <!-- TEMPAT IKLAN SIDEBAR -->
-      <div class="ad-space ad-side">
-        <span>ADVERTISEMENT SPACE</span>
-        <small>300 × 250 / SPONSOR LOKAL</small>
-      </div>
-
+      <!-- UBAH TULISAN JUDUL KOTAK SAMPING "BERITA TERBARU" -->
       <div class="side-box">
         <h3>Berita Terbaru</h3>
         <ul class="side-list" id="latestPicks"></ul>
       </div>
 
+      <!-- UBAH TULISAN JUDUL KOTAK SAMPING "BERITA POPULER" -->
       <div class="side-box">
         <h3>Berita Populer</h3>
         <ul class="side-list" id="popularPicks"></ul>
@@ -574,166 +571,183 @@ footer a {
 <footer>
   <div class="container footer-inner">
     <div>
+      <!-- UBAH TULISAN LOGO FOOTER & SLOGAN DI BAWAH INI -->
       <a class="logo" href="index.html">
         <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
           <rect x="3" y="3" width="42" height="42" rx="6" fill="#d8ff3e" stroke="#ffffff" stroke-width="2.5"/>
           <path d="M12 36 C17 26, 20 21, 24 13 C28 21, 31 26, 36 36" fill="none" stroke="#171717" stroke-width="4.5" stroke-linecap="round"/>
           <path d="M17 36 C20 29, 22 25, 24 20 C26 25, 28 29, 31 36" fill="none" stroke="#779900" stroke-width="3" stroke-linecap="round"/>
         </svg>
-        <span>BRI<span class="green">TA.</span><span class="white">KISAR</span><span class="green">AN</span></span>
+        <span>BRI<span class="green">TA.</span><span class="white">KISARAN</span></span>
       </a>
       <p>Informasi untuk semua.</p>
     </div>
 
+    <!-- UBAH TULISAN EMAIL FOOTER DI BAWAH INI -->
     <div>
-      <a href="index.html">Beranda</a> &nbsp; | &nbsp;
-      <a href="berita.html">Berita</a> &nbsp; | &nbsp;
-      <a href="tentang.html">Tentang</a>
+      <a class="email-link" href="mailto:britakisaran@gmail.com">britakisaran@gmail.com</a>
     </div>
   </div>
 </footer>
 
 <script>
+function formatTanggal(hariLalu) {
+  const tgl = new Date();
+  tgl.setDate(tgl.getDate() - hariLalu);
+  return new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(tgl);
+}
+
+/* =====================================================================
+   DATA BERITA:
+   - UBAH GAMBAR: ganti link di bagian  image: "..."
+   - UBAH TULISAN JUDUL BERITA: ganti teks di bagian  title: "..."
+   - UBAH TULISAN KATEGORI: ganti teks di bagian  category: "..."
+   - UBAH TULISAN RINGKASAN BERITA: ganti teks di bagian  desc: "..."
+   ===================================================================== */
 const allNews = [
   {
     id: 1,
-    title:"Wajah Baru Pusat Kota Kisaran Semakin Ramai Dikunjungi Warga",
-    category:"Lokal Kisaran",
+    title:"Wajah Baru Pusat Kota Kisaran Semakin Ramai Dikunjungi Warga", // <- UBAH TULISAN JUDUL INI
+    category:"Lokal Kisaran", // <- UBAH TULISAN KATEGORI INI
     tags:["Terbaru", "Populer"],
-    image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
-    desc:"Penataan ruang publik dan kuliner malam menjadi daya tarik utama masyarakat Asahan saat akhir pekan.",
-    date:"19 Des 2026"
+    image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900", // <- UBAH GAMBAR INI
+    desc:"Penataan ruang publik dan kuliner malam menjadi daya tarik utama masyarakat Asahan saat akhir pekan.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(0)
   },
   {
     id: 2,
-    title:"Masa Depan Artificial Intelligence di Dunia Teknologi",
-    category:"Teknologi",
+    title:"Masa Depan Artificial Intelligence di Dunia Teknologi", // <- UBAH TULISAN JUDUL INI
+    category:"Teknologi", // <- UBAH TULISAN KATEGORI INI
     tags:["Terbaru", "Populer"],
-    image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900",
-    desc:"Teknologi kecerdasan buatan terus berkembang dan membuka berbagai kemungkinan baru di dunia kerja.",
-    date:"18 Des 2026"
+    image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900", // <- UBAH GAMBAR INI
+    desc:"Teknologi kecerdasan buatan terus berkembang dan membuka berbagai kemungkinan baru di dunia kerja.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(1)
   },
   {
     id: 3,
-    title:"UMKM Lokal Mulai Beralih ke Pemasaran Digital untuk Tingkatkan Omzet",
-    category:"Bisnis",
+    title:"UMKM Lokal Mulai Beralih ke Pemasaran Digital untuk Tingkatkan Omzet", // <- UBAH TULISAN JUDUL INI
+    category:"Bisnis", // <- UBAH TULISAN KATEGORI INI
     tags:["Terbaru"],
-    image:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900",
-    desc:"Pemanfaatan media sosial membantu pelaku usaha kecil menjangkau pasar yang lebih luas dari rumah.",
-    date:"17 Des 2026"
+    image:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900", // <- UBAH GAMBAR INI
+    desc:"Pemanfaatan media sosial membantu pelaku usaha kecil menjangkau pasar yang lebih luas dari rumah.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(2)
   },
   {
     id: 4,
-    title:"Turnamen Sepak Bola Antar Daerah Siap Digelar Akhir Pekan Ini",
-    category:"Olahraga",
+    title:"Turnamen Sepak Bola Antar Daerah Siap Digelar Akhir Pekan Ini", // <- UBAH TULISAN JUDUL INI
+    category:"Olahraga", // <- UBAH TULISAN KATEGORI INI
     tags:["Populer"],
-    image:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900",
-    desc:"Puluhan tim muda bersiap unjuk gigi memperebutkan gelar juara bergengsi di lapangan utama.",
-    date:"16 Des 2026"
+    image:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900", // <- UBAH GAMBAR INI
+    desc:"Puluhan tim muda bersiap unjuk gigi memperebutkan gelar juara bergengsi di lapangan utama.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(3)
   },
   {
     id: 5,
-    title:"Industri Hiburan dan Perubahan Tren Menikmati Film Secara Digital",
-    category:"Hiburan",
+    title:"Industri Hiburan dan Perubahan Tren Menikmati Film Secara Digital", // <- UBAH TULISAN JUDUL INI
+    category:"Hiburan", // <- UBAH TULISAN KATEGORI INI
     tags:["Populer"],
-    image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900",
-    desc:"Platform streaming mengubah cara masyarakat menonton film dan menikmati karya kreatif.",
-    date:"15 Des 2026"
+    image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900", // <- UBAH GAMBAR INI
+    desc:"Platform streaming mengubah cara masyarakat menonton film dan menikmati karya kreatif.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(4)
   },
   {
     id: 6,
-    title:"Inovasi Smartphone dan Tren Gadget yang Banyak Dicari Tahun Ini",
-    category:"Teknologi",
+    title:"Inovasi Smartphone dan Tren Gadget yang Banyak Dicari Tahun Ini", // <- UBAH TULISAN JUDUL INI
+    category:"Teknologi", // <- UBAH TULISAN KATEGORI INI
     tags:["Terbaru"],
-    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900",
-    desc:"Perangkat pintar kini fokus pada efisiensi baterai, kualitas kamera, dan fitur berbasis kecerdasan buatan.",
-    date:"14 Des 2026"
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900", // <- UBAH GAMBAR INI
+    desc:"Perangkat pintar kini fokus pada efisiensi baterai, kualitas kamera, dan fitur berbasis kecerdasan buatan.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(5)
   },
   {
     id: 7,
-    title:"Cara Anak Muda Mengembangkan Kemampuan Mengelola Keuangan",
-    category:"Bisnis",
+    title:"Cara Anak Muda Mengembangkan Kemampuan Mengelola Keuangan", // <- UBAH TULISAN JUDUL INI
+    category:"Bisnis", // <- UBAH TULISAN KATEGORI INI
     tags:["Populer"],
-    image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900",
-    desc:"Kebiasaan mencatat pengeluaran dan menabung sejak dini menjadi kunci kemandirian finansial.",
-    date:"13 Des 2026"
+    image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900", // <- UBAH GAMBAR INI
+    desc:"Kebiasaan mencatat pengeluaran dan menabung sejak dini menjadi kunci kemandirian finansial.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(6)
   },
   {
     id: 8,
-    title:"Festival Musik dan Kreativitas Anak Muda Meriahkan Akhir Tahun",
-    category:"Hiburan",
+    title:"Festival Musik dan Kreativitas Anak Muda Meriahkan Akhir Tahun", // <- UBAH TULISAN JUDUL INI
+    category:"Hiburan", // <- UBAH TULISAN KATEGORI INI
     tags:["Terbaru"],
-    image:"https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900",
-    desc:"Kolaborasi band indie, seniman visual, dan komunitas kreatif menghadirkan suasana baru.",
-    date:"12 Des 2026"
+    image:"https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900", // <- UBAH GAMBAR INI
+    desc:"Kolaborasi band indie, seniman visual, dan komunitas kreatif menghadirkan suasana baru.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(7)
   },
   {
     id: 9,
-    title:"Komunitas Lari Pagi di Kisaran Makin Diminati Berbagai Kalangan",
-    category:"Lokal Kisaran",
+    title:"Komunitas Lari Pagi di Kisaran Makin Diminati Berbagai Kalangan", // <- UBAH TULISAN JUDUL INI
+    category:"Lokal Kisaran", // <- UBAH TULISAN KATEGORI INI
     tags:[],
-    image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900",
-    desc:"Gaya hidup sehat mendorong banyak warga rutin berkumpul setiap Minggu pagi untuk olahraga bersama.",
-    date:"11 Des 2026"
+    image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900", // <- UBAH GAMBAR INI
+    desc:"Gaya hidup sehat mendorong banyak warga rutin berkumpul setiap Minggu pagi untuk olahraga bersama.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(8)
   },
   {
     id: 10,
-    title:"Perkembangan Dunia E-Sports dan Peluang Karier di Industri Game",
-    category:"Olahraga",
+    title:"Perkembangan Dunia E-Sports dan Peluang Karier di Industri Game", // <- UBAH TULISAN JUDUL INI
+    category:"Olahraga", // <- UBAH TULISAN KATEGORI INI
     tags:[],
-    image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",
-    desc:"Dari hobi bermain game, kini e-sports berkembang menjadi cabang kompetisi dengan penonton jutaan.",
-    date:"10 Des 2026"
+    image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900", // <- UBAH GAMBAR INI
+    desc:"Dari hobi bermain game, kini e-sports berkembang menjadi cabang kompetisi dengan penonton jutaan.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(9)
   },
   {
     id: 11,
-    title:"Tips Aman Menggunakan Internet dan Melindungi Data Pribadi",
-    category:"Teknologi",
+    title:"Tips Aman Menggunakan Internet dan Melindungi Data Pribadi", // <- UBAH TULISAN JUDUL INI
+    category:"Teknologi", // <- UBAH TULISAN KATEGORI INI
     tags:[],
-    image:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900",
-    desc:"Mengaktifkan verifikasi dua langkah dan tidak sembarangan mengklik tautan mencurigakan.",
-    date:"09 Des 2026"
+    image:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900", // <- UBAH GAMBAR INI
+    desc:"Mengaktifkan verifikasi dua langkah dan tidak sembarangan mengklik tautan mencurigakan.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(10)
   },
   {
     id: 12,
-    title:"Potensi Wisata Kuliner Malam yang Terus Tumbuh di Asahan",
-    category:"Lokal Kisaran",
+    title:"Potensi Wisata Kuliner Malam yang Terus Tumbuh di Asahan", // <- UBAH TULISAN JUDUL INI
+    category:"Lokal Kisaran", // <- UBAH TULISAN KATEGORI INI
     tags:[],
-    image:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900",
-    desc:"Dari jajanan tradisional hingga kafe modern, pilihan kuliner malam semakin beragam.",
-    date:"08 Des 2026"
+    image:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900", // <- UBAH GAMBAR INI
+    desc:"Dari jajanan tradisional hingga kafe modern, pilihan kuliner malam semakin beragam.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(11)
   },
   {
     id: 13,
-    title:"Peluang Usaha Kedai Kopi dan Ruang Kerja Santai di Kota Kecil",
-    category:"Bisnis",
+    title:"Peluang Usaha Kedai Kopi dan Ruang Kerja Santai di Kota Kecil", // <- UBAH TULISAN JUDUL INI
+    category:"Bisnis", // <- UBAH TULISAN KATEGORI INI
     tags:[],
-    image:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900",
-    desc:"Kebutuhan tempat diskusi dan bekerja fleksibel mendorong pertumbuhan kedai kopi lokal.",
-    date:"07 Des 2026"
+    image:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900", // <- UBAH GAMBAR INI
+    desc:"Kebutuhan tempat diskusi dan bekerja fleksibel mendorong pertumbuhan kedai kopi lokal.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(12)
   },
   {
     id: 14,
-    title:"Lomba Lari Santai dan Kegiatan Komunitas Sambut Awal Tahun",
-    category:"Olahraga",
+    title:"Lomba Lari Santai dan Kegiatan Komunitas Sambut Awal Tahun", // <- UBAH TULISAN JUDUL INI
+    category:"Olahraga", // <- UBAH TULISAN KATEGORI INI
     tags:[],
-    image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900",
-    desc:"Berbagai komunitas olahraga menyiapkan agenda seru untuk mengajak warga tetap aktif bergerak.",
-    date:"06 Des 2026"
+    image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900", // <- UBAH GAMBAR INI
+    desc:"Berbagai komunitas olahraga menyiapkan agenda seru untuk mengajak warga tetap aktif bergerak.", // <- UBAH TULISAN RINGKASAN INI
+    date:formatTanggal(13)
   }
 ];
 
-const gridTop = document.getElementById("newsGridTop");
-const gridBottom = document.getElementById("newsGridBottom");
+const newsGrid = document.getElementById("newsGrid");
 const countInfo = document.getElementById("countInfo");
 
 function renderTagBadges(item) {
   const badges = [];
   if (item.tags && item.tags.includes("Terbaru")) {
-    badges.push(`<span class="status-badge terbaru">Terbaru</span>`);
+    badges.push(`<span class="status-badge terbaru">Terbaru</span>`); // UBAH TULISAN BADGE TERBARU
   }
   if (item.tags && item.tags.includes("Populer")) {
-    badges.push(`<span class="status-badge populer">Populer</span>`);
+    badges.push(`<span class="status-badge populer">Populer</span>`); // UBAH TULISAN BADGE POPULER
   }
   return badges.join("");
 }
@@ -743,6 +757,7 @@ function createCard(item) {
   card.className = "news-card";
   card.href = `baca.html?id=${item.id}`;
 
+  // UBAH TULISAN TOMBOL "Baca →" DI BAWAH INI
   card.innerHTML = `
     <img src="${item.image}" alt="${item.title}">
     <div class="news-info">
@@ -762,18 +777,16 @@ function createCard(item) {
 }
 
 function renderNews(data) {
-  gridTop.innerHTML = "";
-  gridBottom.innerHTML = "";
+  newsGrid.innerHTML = "";
+  // UBAH TULISAN JUMLAH BERITA & PESAN JIKA KOSONG DI BAWAH INI
   countInfo.textContent = `Menampilkan ${data.length} berita`;
 
   if (data.length === 0) {
-    gridTop.innerHTML = "<p>Berita tidak ditemukan. Coba kata kunci lain.</p>";
+    newsGrid.innerHTML = "<p>Berita tidak ditemukan. Coba kata kunci lain.</p>";
     return;
   }
 
-  const splitIndex = Math.ceil(data.length / 2);
-  data.slice(0, splitIndex).forEach(item => gridTop.appendChild(createCard(item)));
-  data.slice(splitIndex).forEach(item => gridBottom.appendChild(createCard(item)));
+  data.forEach(item => newsGrid.appendChild(createCard(item)));
 }
 
 function renderSidebarLists() {
