@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Baca Artikel Lengkap - BRITA KISARAN">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='42' height='42' rx='6' fill='%23171717' stroke='%23171717' stroke-width='3'/%3E%3Cpath d='M11 36 C16 27, 20 22, 24 14 C28 22, 32 27, 37 36' fill='none' stroke='%23d8ff3e' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M16 36 C19 30, 22 26, 24 21 C26 26, 29 30, 32 36' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Baca Berita — BRITA KISARAN</title>
+
+<style>
+/* =========================================================
+   1. VARIABEL WARNA & RESET DASAR
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --black: #171717;
+  --gray: #666666;
+  --line: #e5e5e5;
+  --accent: #d8ff3e;
+  --green: #779900;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 18px;
+}
+
+/* =========================================================
+   2. HEADER & NAVIGASI
+   ========================================================= */
+header {
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.top-bar {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 18px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--black);
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.logo span.green { color: var(--green); }
+.logo span.white {
+  color: #ffffff;
+  -webkit-text-stroke: 1.2px var(--black);
+  text-shadow: 1.5px 1.5px 0px var(--black);
+}
+
+footer .logo { color: #ffffff; }
+footer .logo span.white { -webkit-text-stroke: 0; text-shadow: none; }
+footer .logo span.green { color: var(--accent); }
+
+.menu-btn {
+  background: none;
+  border: 0;
+  font-size: 26px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+/* Menu hamburger (isi tetap seperti dulu) */
+.nav-links {
+  display: none;
+  background: #f5f5f0;
+  padding: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 2px solid var(--black);
+}
+
+.nav-links.show { display: flex; }
+
+.nav-links a {
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--green); }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.search input {
+  flex: 1;
+  width: 100%;
+  border: 1.5px solid var(--black);
+  padding: 9px 12px;
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+}
+
+.search button {
+  background: var(--accent);
+  border: 1.5px solid var(--black);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   3. KONTEN ARTIKEL UTAMA
+   ========================================================= */
+.article-wrap { padding: 28px 0 30px; }
+
+.article-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 18px;
+}
+
+.article-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.22;
+  font-weight: 800;
+  color: var(--black);
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.article-author {
+  font-size: 13px;
+  color: #333333;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.verified-badge {
+  width: 15px;
+  height: 15px;
+  fill: #1d9bf0;
+  vertical-align: middle;
+}
+
+.article-author span.role {
+  color: #666666;
+  font-weight: 400;
+}
+
+.article-date {
+  font-size: 13px;
+  color: #555555;
+  margin-top: 4px;
+}
+
+.article-hero-img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  margin: 22px 0 18px;
+}
+
+.article-dateline {
+  font-size: 16px;
+  font-weight: 500;
+  color: #222222;
+  margin-bottom: 16px;
+}
+
+.article-body {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.article-body p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #1f1f1f;
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   4. BERITA LAINNYA & BERITA KECIL-KECIL
+   ========================================================= */
+.related-section {
+  margin-top: 46px;
+  padding-top: 22px;
+  border-top: 2px solid var(--black);
+}
+
+.related-section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.news-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-card:hover {
+  border-color: var(--black);
+  transform: translateY(-2px);
+}
+
+.news-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.news-info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.small-tag {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.news-info h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 5px 0 6px;
+}
+
+.news-info p {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.5;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  font-size: 11px;
+  color: #888888;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.read-more {
+  color: var(--black);
+  font-weight: 800;
+}
+
+.mini-news-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.mini-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  padding: 8px;
+  transition: 0.15s;
+}
+
+.mini-card:hover {
+  border-color: var(--black);
+  background: #f3f3ee;
+}
+
+.mini-card img {
+  width: 72px;
+  height: 56px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mini-info { min-width: 0; }
+
+.mini-info h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  margin: 2px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mini-date {
+  font-size: 11px;
+  color: #666666;
+}
+
+/* =========================================================
+   5. FOOTER & RESPONSIVE
+   ========================================================= */
+footer {
+  margin-top: 55px;
+  background: var(--black);
+  color: #ffffff;
+  padding: 32px 0;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer p {
+  color: #aaaaaa;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+footer a {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+footer a.email-link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .logo { font-size: 23px; }
+  .logo-mark { width: 28px; height: 28px; }
+  .container { padding: 0 14px; }
+  .article-hero-img { max-height: 280px; }
+  .article-body p { font-size: 16px; line-height: 1.75; }
+  .news-grid { grid-template-columns: 1fr; }
+  .mini-news-list { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= BAGIAN HEADER & MENU ================= -->
+<header>
+  <div class="top-bar">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="3" y="3" width="42" height="42" rx="6" fill="#d8ff3e" stroke="#171717" stroke-width="3"/>
+        <path d="M12 36 C17 26, 20 21, 24 13 C28 21, 31 26, 36 36" fill="none" stroke="#171717" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M17 36 C20 29, 22 25, 24 20 C26 25, 28 29, 31 36" fill="none" stroke="#779900" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>BRI<span class="green">TA.</span><span class="white">KISARAN</span></span>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  </div>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Beranda</a>
+    <a href="berita.html" class="active">Berita</a>
+    <a href="index.html#populer">Populer</a>
+    <a href="tentang.html">Tentang</a>
+
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="Cari berita...">
+      <button onclick="goSearch()">Cari</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= BAGIAN ISI ARTIKEL ================= -->
+<main class="container article-wrap">
+  <article>
+    <div class="article-header">
+      <h1 id="artTitle">Memuat berita...</h1>
+      <div class="article-author">
+        <span id="artAuthor">Redaksi BRITA</span>
+        <svg class="verified-badge" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.4 2.1 3.1-.3.8 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.8 3-3.1-.3L12 22l-2.4-2.1-3.1.3-.8-3-2.7-1.6.9-3-.9-3 2.7-1.6.8-3 3.1.3L12 2zm-1.1 13.3l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/>
+        </svg>
+        <span class="role">- Brita Kisaran</span>
+      </div>
+      <div class="article-date" id="artDate"></div>
+    </div>
+
+    <img class="article-hero-img" id="artImage" src="" alt="">
+
+    <div class="article-body">
+      <div class="article-dateline" id="artDateline">Kisaran, BRITA KISARAN</div>
+      <div id="artContent"></div>
+    </div>
+  </article>
+
+  <!-- ================= BERITA LAINNYA & KECIL-KECIL ================= -->
+  <section class="related-section">
+    <h2>Berita Lainnya</h2>
+    <div class="news-grid" id="relatedGrid"></div>
+
+    <div class="mini-news-list" id="miniNewsList"></div>
+  </section>
+</main>
+
+<!-- ================= BAGIAN FOOTER ================= -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="6" fill="#d8ff3e" stroke="#ffffff" stroke-width="2.5"/>
+          <path d="M12 36 C17 26, 20 21, 24 13 C28 21, 31 26, 36 36" fill="none" stroke="#171717" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M17 36 C20 29, 22 25, 24 20 C26 25, 28 29, 31 36" fill="none" stroke="#779900" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>BRI<span class="green">TA.</span><span class="white">KISARAN</span></span>
+      </a>
+      <p>Informasi untuk semua.</p>
+    </div>
+
+    <div>
+      <a class="email-link" href="mailto:britakisaran@gmail.com">britakisaran@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   FUNGSI TANGGAL OTOMATIS SESUAI HARI INI
+   ========================================================= */
+function formatTanggal(hariLalu) {
+  const tgl = new Date();
+  tgl.setDate(tgl.getDate() - hariLalu);
+  return new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(tgl);
+}
+
+/* =========================================================
+   DATA BERITA
+   ========================================================= */
+const allNews = [
+  {
+    id: 1,
+    title: "Ibu Silva Bantah Dieksploitasi, Ungkap Kondisi Hotman Paris di PN Surabaya",
+    category: "Nasional",
+    dateline: "Surabaya, BRITA KISARAN",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900", // Ganti dengan URL foto berita milikmu jika ada
+    desc: "Mistiani, ibu Silva Nur Intania Putri, membantah kasus kematian putrinya dieksploitasi dan menceritakan insiden di PN Surabaya.",
+    date: "Rabu, 30 Desember 2026",
+    author: "Redaksi BRITA",
+    content: [
+      "Mistiani, ibu dari Silva Nur Intania Putri, membantah tudingan bahwa kasus kematian putrinya dieksploitasi oleh pengacara Hotman Paris Hutapea.",
+      "Ia mengaku sama sekali tidak terganggu dengan pendampingan hukum yang diberikan oleh Hotman Paris Hutapea bersama timnya. Sebaliknya, Mistiani justru menyampaikan rasa syukur atas bantuan hukum yang diterimanya selama mengawal kasus tersebut.",
+      "\"Tidak (terganggu) sama sekali. Saya bersyukur bisa didampingi oleh Bang Hotman bersama timnya,\" ujar Mistiani dalam video yang diunggah akun Instagram @kingabdi_jajanmercon, Selasa (29/12/2026).",
+      "Mistiani menegaskan, perjuangannya semata-mata dilakukan untuk mencari keadilan bagi mendiang putrinya. Ia berharap peristiwa perundungan serupa tidak lagi terjadi pada anak-anak lain di masa depan.",
+      "\"Saya di sini selaku orang tua korban itu melakukan hal seperti ini karena saya mencari keadilan. Keadilan ini bukan untuk saya pribadi, tetapi untuk anak-anak kita ke depan. Biarlah anak saya yang jadi korban dan berhenti sampai di sini,\" tuturnya.",
+      "Dalam kesempatan yang sama, Mistiani turut menceritakan kegaduhan yang terjadi saat persidangan di Pengadilan Negeri (PN) Surabaya, Selasa (29/12/2026). Saat itu, Hotman Paris meminta izin keluar ruang sidang untuk menuju toilet dan menolak ketika hendak diantar.",
+      "Tak lama berselang, Mistiani mendengar kegaduhan dari dalam ruang persidangan. Setelah kembali dari toilet, Hotman Paris menceritakan insiden pencegatan yang dialaminya di luar ruangan.",
+      "\"Waktu saya ada di dalam persidangan itu saya dengar kegaduhan. Waktu Bang Hotman izin ke toilet, mau diantar itu enggak mau. Terus balik dari toilet, Bang Hotman cerita sama kita,\" ucapnya.",
+      "Mistiani mengungkapkan kondisi Hotman Paris saat kembali ke ruang sidang terlihat sangat kelelahan hingga seperti hendak pingsan.",
+      "\"Iya, Bang Hotman tuh kayak mau pingsan. Saya merasa kok lama sekali Bang Hotman ke kamar mandi, ternyata ada kegaduhan itulah gitu,\" pungkasnya.",
+      "Sumber: TribunWow.com / Kami Brita Kisaran Melaporkan (Editor: Suyoshi)."
+    ]
+  },
+  {
+    id: 2,
+    title: "Wajah Baru Pusat Kota Kisaran Semakin Ramai Dikunjungi Warga",
+    category: "Lokal Kisaran",
+    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    desc: "Penataan ruang publik dan kuliner malam menjadi daya tarik utama masyarakat Asahan saat akhir pekan.",
+    date: formatTanggal(0),
+    author: "Redaksi BRITA",
+    content: [
+      "Kawasan pusat Kota Kisaran terlihat semakin ramai oleh pengunjung, terutama pada sore hingga malam hari menjelang akhir pekan. Penataan ruang terbuka hijau, penerangan jalan yang lebih baik, serta area pejalan kaki yang tertata rapi membuat banyak warga menjadikan kawasan ini sebagai destinasi favorit untuk berkumpul, bersantai, dan melepas penat bersama keluarga maupun sahabat setelah menjalani rutinitas harian.",
+      "Pantauan di lapangan sejak pukul 17.00 WIB menunjukkan arus masyarakat terus berdatangan dari berbagai kecamatan di Kabupaten Asahan. Sebagian warga tampak memilih duduk santai di area taman sambil menikmati udara sore yang mulai sejuk, sementara anak-anak terlihat leluasa berjalan dan bermain di ruang terbuka yang jauh lebih nyaman dibandingkan beberapa tahun sebelumnya.",
+      "Selain menjadi ruang interaksi sosial dan rekreasi keluarga, ramainya aktivitas di pusat kota juga memberikan dampak ekonomi yang nyata bagi para pelaku usaha mikro, kecil, dan menengah (UMKM). Puluhan pedagang kuliner malam, mulai dari jajanan tradisional khas daerah, aneka camilan, hingga minuman kekinian, merasakan lonjakan pembeli yang cukup terasa setiap Jumat hingga Minggu malam.",
+      "Beberapa pelaku usaha lokal menuturkan bahwa penataan kawasan yang lebih tertib dan terang membantu menarik perhatian warga yang melintas. Banyak pengunjung yang awalnya hanya sekadar berjalan sore atau melintas di sekitar pusat kota akhirnya singgah untuk mencicipi aneka kuliner yang tersedia di sepanjang area tersebut.",
+      "Salah seorang warga yang ditemui di lokasi mengungkapkan bahwa suasana pusat Kota Kisaran kini terasa lebih hidup, bersih, dan ramah untuk berbagai kalangan usia. Menurutnya, tersedianya bangku taman, lampu penerangan yang memadai, serta pilihan kuliner yang beragam membuat warga tidak perlu lagi bepergian jauh ke luar kota hanya untuk mencari tempat bersantai pada akhir pekan.",
+      "Di samping sektor kuliner, sejumlah komunitas kreatif, anak muda, hingga pegiat olahraga lokal juga mulai memanfaatkan ruang publik ini sebagai titik kumpul dan ruang ekspresi positif. Berbagai kegiatan seperti pertemuan komunitas, sesi foto santai, hingga aktivitas olahraga ringan pada akhir pekan turut memperkaya warna kehidupan perkotaan di Kisaran.",
+      "Meski demikian, warga dan penggiat lingkungan mengingatkan bahwa kenyamanan ruang publik sangat bergantung pada kepedulian bersama. Sampah yang dibuang pada tempatnya, ketertiban parkir, serta perawatan fasilitas yang sudah ada menjadi hal penting agar kawasan pusat kota tetap asri dan berfungsi optimal dalam jangka panjang.",
+      "Dengan dukungan berkelanjutan serta kesadaran bersama seluruh elemen masyarakat, wajah baru pusat Kota Kisaran diharapkan terus berkembang menjadi ruang publik yang aman, tertib, dan membanggakan bagi warga Asahan.",
+      "Kami Brita Kisaran Melaporkan."
+    ]
+  },
+  {
+    id: 3,
+    title: "Masa Depan Artificial Intelligence di Dunia Teknologi",
+    category: "Teknologi",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900",
+    desc: "Teknologi kecerdasan buatan terus berkembang dan membuka berbagai kemungkinan baru di dunia kerja.",
+    date: formatTanggal(1),
+    author: "Redaksi BRITA",
+    content: [
+      "Kecerdasan buatan atau Artificial Intelligence (AI) kini bukan lagi sekadar konsep masa depan, melainkan sudah menjadi bagian dari aktivitas sehari-hari, mulai dari asisten digital hingga alat bantu desain dan penulisan.",
+      "Para ahli menilai bahwa kemampuan berkolaborasi dengan teknologi AI akan menjadi salah satu keterampilan paling dicari dalam beberapa tahun mendatang.",
+      "Meski begitu, kreativitas manusia, empati, dan kemampuan berpikir kritis tetap menjadi nilai utama yang tidak tergantikan."
+    ]
+  },
+  {
+    id: 4,
+    title: "UMKM Lokal Mulai Beralih ke Pemasaran Digital untuk Tingkatkan Omzet",
+    category: "Bisnis",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900",
+    desc: "Pemanfaatan media sosial membantu pelaku usaha kecil menjangkau pasar yang lebih luas dari rumah.",
+    date: formatTanggal(2),
+    author: "Redaksi BRITA",
+    content: [
+      "Semakin banyak pelaku usaha mikro, kecil, dan menengah (UMKM) yang memanfaatkan media sosial dan platform pesan instan untuk memasarkan produk mereka.",
+      "Dengan foto produk yang menarik dan promosi yang konsisten, usaha rumahan kini dapat menjangkau pembeli tidak hanya dari sekitar daerah asal, tetapi juga dari luar kota."
+    ]
+  },
+  {
+    id: 5,
+    title: "Turnamen Sepak Bola Antar Daerah Siap Digelar Akhir Pekan Ini",
+    category: "Olahraga",
+    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900",
+    desc: "Puluhan tim muda bersiap unjuk gigi memperebutkan gelar juara bergengsi di lapangan utama.",
+    date: formatTanggal(3),
+    author: "Redaksi BRITA",
+    content: [
+      "Antusiasme pencinta sepak bola kembali meningkat menjelang turnamen antar daerah yang akan digelar akhir pekan ini. Panitia memastikan kesiapan lapangan dan fasilitas pendukung sudah rampung.",
+      "Ajang ini diharapkan dapat menjadi wadah munculnya bibit-bibit atlet muda berbakat sekaligus mempererat sportivitas antar komunitas."
+    ]
+  },
+  {
+    id: 6,
+    title: "Industri Hiburan dan Perubahan Tren Menikmati Film Secara Digital",
+    category: "Hiburan",
+    image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900",
+    desc: "Platform streaming mengubah cara masyarakat menonton film dan menikmati karya kreatif.",
+    date: formatTanggal(4),
+    author: "Redaksi BRITA",
+    content: [
+      "Kemudahan akses internet berkecepatan tinggi membuat kebiasaan menonton masyarakat bergeser ke platform digital. Penonton kini bisa memilih ribuan judul film dan serial langsung dari layar ponsel maupun televisi.",
+      "Perubahan ini juga membuka peluang bagi kreator lokal untuk menampilkan karya independen mereka ke audiens yang lebih luas."
+    ]
+  },
+  {
+    id: 7,
+    title: "Inovasi Smartphone dan Tren Gadget yang Banyak Dicari Tahun Ini",
+    category: "Teknologi",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900",
+    desc: "Perangkat pintar kini fokus pada efisiensi baterai, kualitas kamera, dan fitur berbasis kecerdasan buatan.",
+    date: formatTanggal(5),
+    author: "Redaksi BRITA",
+    content: [
+      "Produsen smartphone terus berlomba menghadirkan inovasi terbaru yang benar-benar membantu pengguna sehari-hari, seperti pengisian daya yang jauh lebih cepat dan kamera yang optimal di kondisi minim cahaya.",
+      "Di kelas menengah, persaingan semakin ketat sehingga konsumen memiliki banyak pilihan perangkat berkualitas dengan harga yang lebih terjangkau."
+    ]
+  },
+  {
+    id: 8,
+    title: "Cara Anak Muda Mengembangkan Kemampuan Mengelola Keuangan",
+    category: "Bisnis",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900",
+    desc: "Kebiasaan mencatat pengeluaran dan menabung sejak dini menjadi kunci kemandirian finansial.",
+    date: formatTanggal(6),
+    author: "Redaksi BRITA",
+    content: [
+      "Literasi keuangan menjadi salah satu bekal penting bagi generasi muda. Langkah paling sederhana adalah membedakan antara kebutuhan utama dan keinginan sesaat.",
+      "Dengan menyisihkan sebagian uang secara rutin dan menghindari gaya hidup konsumtif, siapa pun dapat membangun fondasi keuangan yang lebih sehat."
+    ]
+  },
+  {
+    id: 9,
+    title: "Festival Musik dan Kreativitas Anak Muda Meriahkan Akhir Tahun",
+    category: "Hiburan",
+    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900",
+    desc: "Kolaborasi band indie, seniman visual, dan komunitas kreatif menghadirkan suasana baru.",
+    date: formatTanggal(7),
+    author: "Redaksi BRITA",
+    content: [
+      "Acara festival musik akhir tahun selalu menjadi momen yang dinantikan. Selain menampilkan musisi lokal, acara ini juga menghadirkan pameran karya seni dan stan produk kreatif.",
+      "Dukungan dari berbagai komunitas membuat acara berjalan meriah dan menjadi ruang ekspresi positif bagi anak muda."
+    ]
+  },
+  {
+    id: 10,
+    title: "Komunitas Lari Pagi di Kisaran Makin Diminati Berbagai Kalangan",
+    category: "Lokal Kisaran",
+    image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900",
+    desc: "Gaya hidup sehat mendorong banyak warga rutin berkumpul setiap Minggu pagi untuk olahraga bersama.",
+    date: formatTanggal(8),
+    author: "Redaksi BRITA",
+    content: [
+      "Tren olahraga lari kini semakin populer di Kisaran. Setiap akhir pekan, sejumlah rute kota dipenuhi pelari pemula hingga berpengalaman yang berolahraga bersama.",
+      "Selain menyehatkan tubuh, bergabung dengan komunitas lari juga menjadi ajang menjalin pertemanan baru."
+    ]
+  },
+  {
+    id: 11,
+    title: "Perkembangan Dunia E-Sports dan Peluang Karier di Industri Game",
+    category: "Olahraga",
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",
+    desc: "Dari hobi bermain game, kini e-sports berkembang menjadi cabang kompetisi dengan penonton jutaan.",
+    date: formatTanggal(9),
+    author: "Redaksi BRITA",
+    content: [
+      "Industri e-sports tumbuh pesat dalam beberapa tahun terakhir. Tidak hanya pemain profesional, ekosistem ini juga membutuhkan pelatih, analis, komentator, hingga tim produksi siaran.",
+      "Keseimbangan antara latihan, kerja sama tim, dan menjaga kesehatan tetap menjadi kunci utama bagi para atlet e-sports."
+    ]
+  },
+  {
+    id: 12,
+    title: "Tips Aman Menggunakan Internet dan Melindungi Data Pribadi",
+    category: "Teknologi",
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900",
+    desc: "Mengaktifkan verifikasi dua langkah dan tidak sembarangan mengklik tautan mencurigakan.",
+    date: formatTanggal(10),
+    author: "Redaksi BRITA",
+    content: [
+      "Keamanan digital menjadi hal yang tidak boleh diabaikan di era serba online. Gunakan kata sandi yang berbeda dan kuat untuk setiap akun penting.",
+      "Pastikan untuk selalu waspada terhadap pesan atau tautan yang meminta data pribadi, dan aktifkan fitur autentikasi dua faktor."
+    ]
+  },
+  {
+    id: 13,
+    title: "Potensi Wisata Kuliner Malam yang Terus Tumbuh di Asahan",
+    category: "Lokal Kisaran",
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900",
+    desc: "Dari jajanan tradisional hingga kafe modern, pilihan kuliner malam semakin beragam.",
+    date: formatTanggal(11),
+    author: "Redaksi BRITA",
+    content: [
+      "Kabupaten Asahan, khususnya Kisaran, memiliki ragam kuliner malam yang menggugah selera. Perpaduan cita rasa tradisional dan konsep penyajian modern menjadi daya tarik tersendiri.",
+      "Kehadiran tempat nongkrong baru turut meramaikan suasana kota sekaligus membuka lapangan pekerjaan bagi warga sekitar."
+    ]
+  }
+];
+
+/* =========================================================
+   LOGIKA TAMPILAN ARTIKEL, BERITA TERKAIT & NAVIGASI
+   ========================================================= */
+const params = new URLSearchParams(window.location.search);
+const articleId = Number(params.get("id")) || 1;
+const article = allNews.find(item => item.id === articleId) || allNews[0];
+
+document.title = `${article.title} — BRITA KISARAN`;
+document.getElementById("artTitle").textContent = article.title;
+document.getElementById("artAuthor").textContent = article.author;
+document.getElementById("artDate").textContent = article.date;
+document.getElementById("artDateline").textContent = article.dateline || "Kisaran, BRITA KISARAN";
+document.getElementById("artImage").src = article.image;
+document.getElementById("artImage").alt = article.title;
+document.getElementById("artContent").innerHTML = article.content.map(p => `<p>${p}</p>`).join("");
+
+const otherNews = allNews.filter(item => item.id !== article.id);
+
+// 3 kartu Berita Lainnya
+const relatedGrid = document.getElementById("relatedGrid");
+otherNews.slice(0, 3).forEach(item => {
+  const card = document.createElement("a");
+  card.className = "news-card";
+  card.href = `baca.html?id=${item.id}`;
+
+  card.innerHTML = `
+    <img src="${item.image}" alt="${item.title}">
+    <div class="news-info">
+      <span class="small-tag">${item.category}</span>
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+      <div class="meta">
+        <span>${item.date}</span>
+        <span class="read-more">Baca →</span>
+      </div>
+    </div>
+  `;
+  relatedGrid.appendChild(card);
+});
+
+// 6 berita kecil-kecil di bawahnya
+const miniNewsList = document.getElementById("miniNewsList");
+otherNews.slice(3, 9).forEach(item => {
+  const mini = document.createElement("a");
+  mini.className = "mini-card";
+  mini.href = `baca.html?id=${item.id}`;
+
+  mini.innerHTML = `
+    <img src="${item.image}" alt="${item.title}">
+    <div class="mini-info">
+      <span class="small-tag">${item.category}</span>
+      <h4>${item.title}</h4>
+      <div class="mini-date">${item.date}</div>
+    </div>
+  `;
+  miniNewsList.appendChild(mini);
+});
+
+function goSearch() {
+  const q = encodeURIComponent(document.getElementById("searchInput").value.trim());
+  window.location.href = q ? `berita.html?q=${q}` : "berita.html";
+}
+
+document.getElementById("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") goSearch();
+});
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
